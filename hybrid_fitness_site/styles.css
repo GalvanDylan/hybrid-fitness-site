@@ -1,0 +1,700 @@
+/*
+ * Hybrid Fitness Website Stylesheet
+ *
+ * This file contains the core styling for the Hybrid Fitness gym website.
+ * It uses CSS variables to make it easy to customize colors, fonts and
+ * layout. For example, to adjust the primary accent color used across
+ * buttons and highlights, modify the `--accent-color` variable below.
+ */
+
+/* Root variables for easy customization */
+
+
+:root {
+  
+  --bg-color: #0a0a0a; /* deep black */
+  --secondary-bg: #1e1e1e; /* gunmetal gray */
+  --accent-color: #b30000; /* darker blood red */
+  --accent-neon: #ff1a1a; /* sharp highlight red */
+  --text-color: #e6e6e6; /* light gray for softer contrast */
+
+  /* Fonts */
+  --heading-font: 'Anton', 'Impact', sans-serif; /* bold, strong headers */
+  --body-font: 'Roboto', 'Montserrat', sans-serif; /* clean readable body text */
+}
+
+
+
+/* Global resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--body-font);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  text-decoration: underline;
+}
+
+/* Container helper class */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Navigation bar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 0;
+}
+
+.logo img {
+  height: 66px;
+  width: auto;
+  display: block;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  font-weight: 600;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+  color: var(--accent-color);
+}
+
+/* Highlight current section link in the nav. The active class is added via JavaScript */
+.nav-links a.active {
+  /* The active navigation link is highlighted with the accent color and underline.
+     Change --accent-color to adjust this highlight. */
+  color: var(--accent-color);
+  border-bottom: 2px solid var(--accent-color);
+}
+
+/* Mobile navigation toggle */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Hero section */
+.hero {
+  height: 110vh;
+  /* Background image for hero section. Replace the file name if you use a different hero image */
+  background: url('hybridhero.jpeg') no-repeat center center/cover;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.65) 50%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  max-width: 1500px;
+  padding: 1rem;
+}
+
+.hero-title {
+  font-family: var(--heading-font);
+  font-size: 6rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.cta-btn {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #fff;
+  background-color: var(--accent-color);
+  border: none;
+  border-radius: 4px;
+  box-shadow: 0 0 10px 0 rgba(187, 10, 33, 0.6);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.cta-btn:hover,
+.cta-btn:focus {
+  box-shadow: 0 0 20px 2px rgba(187, 10, 33, 0.8);
+  transform: translateY(-3px);
+}
+
+/*gggggggggggggg*/
+.best-section {
+  background: var(--bg-color);
+  color: var(--text-color);
+  padding: 3rem 1.5rem;
+  margin: 3rem auto;
+  max-width: 1000px;
+  text-align: center;
+}
+
+.best-section h2 {
+  font-family: var(--heading-font);
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  color: var(--accent-color);
+}
+
+.best-section p {
+  font-family: var(--body-font);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 750px;
+  margin: 0 auto 2rem auto;
+  color: var(--text-color);
+}
+
+/* Minimal sleek video card */
+.video-box {
+  background: #262626; /* softer dark background */
+  border: 1px solid #444; /* thin border for separation */
+  border-radius: 12px;
+  padding: 2rem;
+  margin-top: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-bottom: -5rem;
+}
+
+.video-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.video-box h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1.2rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Responsive video */
+.video-wrap {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 */
+  height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.video-wrap iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 10px;
+}
+
+
+
+/* Sections */
+.section {
+  padding: 6rem 0 4rem;
+  background-color: var(--bg-color);
+}
+
+.section-title {
+  font-family: var(--heading-font);
+  font-size: 2.25rem;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  display: inline-block;
+}
+
+
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.5rem;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background-color: var(--accent-color);
+  border-radius: 2px;
+  /* This pseudo-element acts as a simple divider under section headings */
+}
+
+/* About section */
+
+.about-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem 0;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Text left | Images right */
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Left column: text */
+.about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem; /* space between paragraphs */
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-color);
+  max-width: 550px;
+}
+
+/* Right column: stacked images */
+.about-image {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+  object-fit: cover;
+}
+
+/* Responsive: stack everything on small screens */
+@media (max-width: 900px) {
+  .about-content {
+    grid-template-columns: 1fr;
+  }
+  .about-text p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .about-image {
+    align-items: center;
+  }
+  .about-image img {
+    max-width: 90%;
+  }
+}
+
+
+
+
+/* Services section */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+
+
+.service-card {
+  background-color: var(--secondary-bg);
+  padding: 3rem 2rem 2rem; /* extra padding on top so icons are visible under fixed navbar */
+  border-radius: 8px;
+  position: relative;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background-color: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+.service-card:hover::before {
+  width: 100%;
+  opacity: 0.05;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(187, 10, 33, 0.5);
+}
+
+.service-card #trainning-icon {
+  position: absolute;
+  top: -2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 64px;
+}
+
+.service-icon {
+  /* Service icons use emojis rather than external font icons. */
+  font-size: 2.5rem;
+  line-height: 1;
+  margin-bottom: 0.8rem;
+  color: var(--accent-color);
+}
+
+.service-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.service-card p {
+  font-size: 0.95rem;
+  color: #c2c2c2;
+  line-height: 1.4;
+}
+
+/* button to learn more services */
+.services-cta-services {
+  margin-top: 2rem;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--accent-color);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(187, 10, 33, 0.6);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.services-cta-services a.submit-btn {
+  background: none;
+  background-color: var(--accent-color);
+  color: #fff;
+  border: none;
+  box-shadow: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  text-decoration: none;
+}
+
+.services-cta-services:hover,
+.services-cta-services:focus {
+  box-shadow: 0 0 20px 2px rgba(187, 10, 33, 0.8);
+  transform: translateY(-3px);
+}
+
+
+/* Contact section */
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.contact-form {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background-color: var(--secondary-bg);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 2px solid var(--accent-color);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--accent-neon);
+  box-shadow: 0 0 8px 1px rgba(97, 255, 115, 0.5);
+}
+
+.submit-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--accent-color);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(187, 10, 33, 0.6);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.submit-btn:hover,
+.submit-btn:focus {
+  box-shadow: 0 0 20px 2px rgba(187, 10, 33, 0.8);
+  transform: translateY(-3px);
+}
+
+.contact-details {
+  text-align: center;
+  font-size: 1rem;
+}
+
+.contact-details p {
+  margin-bottom: 0.5rem;
+}
+
+/* Footer */
+/* Footer base styles */
+.footer {
+  /* Footer dark background; adjust this to change the footer background color */
+  background-color: #0c0e11;
+  padding: 2rem 0;
+  color: #999;
+}
+
+/* Wrapper for footer content */
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+/* Row to hold both footer columns */
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+/* Generic footer column */
+.footer-column {
+  flex: 1 1 200px;
+  color: #ccc;
+}
+
+.footer-column h3 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  margin-left: .5rem;
+  font-size: 1.25rem;
+  color: var(--text-color);
+}
+
+/* footer logo */
+.footer-column img{
+  height: 175px;
+  width: auto;
+  display: block;
+  margin-bottom: 1rem;
+
+}
+
+/* Icons container within the follow-us column */
+.footer-icons {
+  display: flex;
+  gap: .1rem;
+  margin-top: -1rem;
+}
+
+.footer-icons img {
+  width: 52px;
+  height: 52px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+
+  
+
+}
+
+
+
+
+
+/* Footer contact column styling */
+.footer-column.contact p {
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+
+.footer-column.contact a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+.footer-column.contact a:hover,
+.footer-column.contact a:focus {
+  text-decoration: underline;
+}
+
+/* Footer copyright text */
+.footer-copy {
+  text-align: center;
+  color: #666;
+  font-size: 0.8rem;
+  margin-top: 1rem;
+}
+
+/* Responsive footer: stack columns on small screens */
+@media (max-width: 600px) {
+  .footer-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Fade-in animation classes */
+.fade-section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .nav-links {
+    position: fixed;
+    top: 70px;
+    right: -100%;
+    width: 200px;
+    height: calc(100% - 70px);
+    background-color: rgba(0, 0, 0, 0.9);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+    gap: 1rem;
+    transition: right 0.3s ease;
+  }
+
+  .navbar.nav-open .nav-links {
+    right: 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-content {
+    flex-direction: column;
+  }
+
+  .about-content p {
+    max-width: none;
+  }
+}

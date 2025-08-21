@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hybrid Fitness</title>
+  <!-- Google Fonts: Montserrat for body copy and a bold industrial font for headings -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome removed to avoid external dependencies. Icons are provided via emojis instead. -->
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <!-- Logo links back to the home section -->
+      <a href="#home" class="logo">
+        <!-- Navigation logo; update the src path if you replace the logo image file -->
+        <img src="hybridfitnesslogo.png" alt="Hybrid Fitness logo" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+      <!-- Hamburger for mobile menu -->
+      <button class="menu-toggle" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="home" class="hero">
+    <div class="hero-overlay">
+      <h1 class="hero-title">Train Like a Beast</h1>
+      <p class="hero-subtitle">Be The Best You</p>
+      <a href="#contact" class="cta-btn">Join Now</a>
+    </div>
+  </header>
+
+  <section class="best-section">
+  <h2>Come See What Makes Us The Best</h2>
+  <p>
+    Whether your goal is to lose weight, gain muscle, or just have a place to
+    workout, here at Hybrid Fitness we’re committed to helping you reach your
+    goals and improve your quality of life. We offer personal training, strength
+    training, conditioning, small group training, online programs, and fitness
+    bootcamp training.
+  </p>
+
+  <!-- Video Box -->
+  <div class="video-box">
+    <h3>We have been featured on Atomic Strength Nutrition's Pre-Superbowl Commercial</h3>
+    <div class="video-wrap">
+      <iframe 
+        src="https://www.youtube.com/embed/NuX5SkfE2K0" 
+        title="Atomic Strength Nutrition Commercial" 
+        frameborder="0" 
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- About Section -->
+<section id="about" class="section fade-section">
+  <div class="container about-container">
+    <h2 class="section-title">About Us</h2>
+    <div class="about-content">
+      
+      <!-- Left column: text -->
+      <div class="about-text">
+        <p>
+          Our vision is to build better humans! 
+          As your expert fitness professionals, we are committed to helping you reach your goals and improve your quality of life. 
+          We offer personal training, strength training, conditioning, small group training, online programs, fitness bootcamp training, and 24/7 open gym.
+        </p>
+        <p>
+          We also understand the importance of nutrition, because of this we also have partnered up with Evolution Meals 
+          to bring you the best in pre-prepped meals to help you reach your goal!
+        </p>
+        <p>
+          At Hybrid Fitness, we believe that progress comes from consistency and discipline, not shortcuts. 
+          Our mission is to create an environment that pushes you beyond your limits while surrounding you with a supportive community that celebrates every milestone. 
+          Whether you’re just beginning your fitness journey or striving for peak performance, we’re here to help you become the best version of yourself.
+        </p>
+      </div>
+
+      <!-- Right column: stacked images -->
+      <div class="about-image">
+       
+        <img src="aboutpic2.jpeg" alt="Athletes training" />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Services Section -->
+  <section id="services" class="section fade-section">
+    <div class="container services-container">
+      <h2 class="section-title">Our Services</h2>
+    <div class="services-grid">
+      <!-- Service: Personal Training -->
+      <div class="service-card">
+        
+        <h3 class="service-title">Personal Training</h3>
+        <p>
+          One-on-one coaching tailored to your goals. Available in-person or online with
+          flexible scheduling. From <strong>$200/month</strong>.
+        </p>
+      </div>
+
+      <!-- Service: Online Training -->
+      <div class="service-card">
+        <span class="service-icon"></span>
+        <h3 class="service-title">Online Training</h3>
+        <p>
+          Remote coaching for clients who can’t make it in person. Includes video sessions
+          and app check-ins to keep you on track. From <strong>$200/month</strong>.
+        </p>
+      </div>
+
+      <!-- Service: 24/7 Gym Access -->
+      <div class="service-card">
+        <span class="service-icon"></span>
+        <h3 class="service-title">24/7 Gym Access</h3>
+        <p>
+          Train anytime with full access to our facility, day or night. Perfect for busy
+          schedules. From <strong>$25/month</strong>.
+        </p>
+      </div>
+
+      <!-- Service: Nutrition Support -->
+      <div class="service-card">
+        <span class="service-icon"></span>
+        <h3 class="service-title">Nutrition Support</h3>
+        <p>
+          We’ve partnered with Evolution Foods to provide affordable weekly meal prep.
+          Delivered directly to the gym to help fuel your results.
+        </p>
+      </div>
+    </div>
+    <div class="services-cta-services">
+      <a href="#contact" class="submit-btn">
+    Get Started Today
+  </a>
+    </div>
+
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section fade-section">
+    <div class="container contact-container">
+      <h2 class="section-title">Contact Us</h2>
+      <form class="contact-form" action="#" method="post">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Your email" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="Your phone number" required />
+        </div>
+        <script>
+          const phoneInput = document.getElementById('phone');
+
+          phoneInput.addEventListener('input', function (e) {
+            let value = e.target.value.replace(/\D/g, ''); // remove non-digits
+            let formatted = '';
+
+            if (value.length > 0) {
+              formatted += '(' + value.substring(0, 3);
+            }
+            if (value.length >= 4) {
+              formatted += ') ' + value.substring(3, 6);
+            }
+            if (value.length >= 7) {
+              formatted += '-' + value.substring(6, 10);
+            }
+
+            e.target.value = formatted;
+          });
+        </script>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Your message" required style="resize:none;"></textarea>
+
+        </div>
+        <button type="submit" class="submit-btn">
+          
+          Send Message
+        </button>
+      </form>
+      
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-row">
+
+        <!-- Follow Us column -->
+        <div class="footer-column follow-us">
+
+            <!-- footer logo -->
+          <a href="#home" class="logoFooter">
+          <!-- Navigation logo; update the src path if you replace the logo image file -->
+          <img src="hybridfitnesslogo.png" alt="Hybrid Fitness logo" />
+          </a>
+          <h3>Follow Us</h3>
+          <div class="footer-icons">
+            <div class="icon-instagram">
+              <a href="instagram.com" class="iglogo">
+                <img src="iglogo.png" alt="instagram logo" />
+              </a>
+            </div>
+            <div class="icon-yelp">
+              <a href="yelp.com" class="yelplogo">
+                <img src="yelplogo.png" alt="yelp logo" />
+              </a>
+            </div>
+            <div class="icon-facebook">
+              <a href="facebook.com" class="fblogo">
+                <img src="facebooklogo.png" alt="facebook logo" />
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- Contact column -->
+        <div class="footer-column contact">
+          <h3>Contact Us</h3>
+          <p>
+            <strong>Email</strong><br />
+            <a href="mailto:info@premierepersonaltraining.com"
+              >info@premierepersonaltraining.com</a
+            >
+          </p>
+          <p>
+            <strong>Phone</strong><br />
+            (915) 204-8999
+          </p>
+          <p>
+            <strong>Address</strong><br />
+            Hybrid Fitness Gym<br />
+            1301 E Missouri Ave,<br />
+            El Paso, TX
+          </p>
+        </div>
+      </div>
+      <!-- Footer copyright line -->
+      <div class="footer-copy">
+        © 2025 Hybrid Fitness. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript for interactivity and animations -->
+  <script src="script.js"></script>
+</body>
+</html>
